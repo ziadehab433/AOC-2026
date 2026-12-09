@@ -43,7 +43,7 @@ func main() {
 	}
 
 	slices.SortFunc(counters, func(a, b counter) int {
-		return cmp.Compare(b.count, a.count)
+		return cmp.Compare(a.count, b.count)
 	})
 
 	result := 1
