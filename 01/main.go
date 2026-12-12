@@ -4,6 +4,7 @@ import (
 	"cmp"
 	"fmt"
 	"os"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -21,7 +22,13 @@ func main() {
 		os.Exit(1)
 	}
 
-	ids := strings.Split(string(c), "\r\n")
+	var ids []string
+	switch runtime.GOOS {
+	case "windows":
+		ids = strings.Split(string(c), "\r\n")
+	default:
+		ids = strings.Split(string(c), "\n")
+	}
 
 	m := make(map[string]int)
 	var unique []string
